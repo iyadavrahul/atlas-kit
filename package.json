@@ -1,0 +1,41 @@
+{
+  "name": "atlas-kit",
+  "version": "1.0.0",
+  "description": "Global countries, states, and cities dataset with API functions (ESM + CJS + TS)",
+  "type": "module",
+  "main": "dist/cjs/index.cjs",
+  "module": "dist/esm/index.js",
+  "types": "dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.cjs",
+      "types": "./dist/esm/index.d.ts"
+    }
+  },
+  "files": [
+    "dist/"
+  ],
+  "scripts": {
+    "build:clean": "rimraf dist",
+    "build:esm": "tsc -p tsconfig.json",
+    "build:cjs": "tsc -p tsconfig.cjs.json && node build-cjs.mjs",
+    "build": "npm run build:clean && npm run build:esm && npm run build:cjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "rimraf": "^5.0.10"
+  },
+  "keywords": [
+    "countries",
+    "states",
+    "cities",
+    "geodata",
+    "location",
+    "global-data",
+    "atlas",
+    "world"
+  ],
+  "license": "MIT"
+}
+
